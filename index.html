@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Pain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .element {
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .element:hover {
+        transform: scale(1.05) translateY(-5px);
+    }
+
+    #typewriter::after {
+        content: "|";
+        animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    #back-to-top {
+        transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    #back-to-top:hover {
+        transform: translateY(-2px);
+    }
+</style>
+
+<body>
+    <header id="accueil">
+        <div class="relative w-full h-[80vh] sm:h-[85vh] md:h-screen
+            bg-cover bg-no-repeat bg-center
+            rounded-2xl shadow-2xl overflow-hidden" style="background-image: url('Images/Img1.jpg');">
+
+            <!-- Overlay sombre -->
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <!-- Flou progressif en bas de l'image -->
+            <!-- Flou + fondu vers le bas -->
+            <div class="absolute bottom-0 left-0 right-0 h-44
+            backdrop-blur-md
+            bg-gradient-to-b from-transparent via-white/20 to-white/70
+            [mask-image:linear-gradient(to_bottom,transparent,black_80%,black)]">
+            </div>
+
+            <!-- Contenu au-dessus de l'image -->
+            <div class="relative z-10">
+                <nav class="bg-white fixed w-full z-20 top-0 start-0 border-b border-default">
+                    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+                        <a href="#" class="flex items-center space-x-1 rtl:space-x-reverse">
+                            <img src="Images/Logo.jpg" class="h-12" alt="Logo">
+                            <span class="self-center text-xl text-orange-900 font-semibold whitespace-nowrap">L'Artisan
+                                Boulanger</span>
+                        </a>
+                        <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                            <a href="https://wa.me/2290166212156"
+                                class="hidden md:inline-flex items-center gap-3 bg-white text-orange-900 box-border border border-orange-900 rounded-xl shadow-md focus:ring-brand-medium font-medium leading-5 px-4 py-2 focus:outline-none">
+                                <svg fill="#7c2d12" width="16px" height="16px" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M18.846,2H5.154A4.106,4.106,0,0,0,1.015,5.661,4,4,0,0,0,3,9.451V19a3,3,0,0,0,3,3H18a3,3,0,0,0,3-3V9.451a4,4,0,0,0,1.985-3.79A4.106,4.106,0,0,0,18.846,2ZM5,19V8.816a1,1,0,0,0-.665-.942A1.978,1.978,0,0,1,3.007,5.827,2.1,2.1,0,0,1,5.154,4h9.692a2.1,2.1,0,0,1,2.147,1.827,1.978,1.978,0,0,1-1.328,2.047A1,1,0,0,0,15,8.816V19a1,1,0,0,1-1,1H6A1,1,0,0,1,5,19ZM19.665,7.874A1,1,0,0,0,19,8.816V19a1,1,0,0,1-1,1H16.829c.364-1.032.056-2.011.171-10.549A3.96,3.96,0,0,0,18.444,4h.4a2.1,2.1,0,0,1,2.147,1.827A1.978,1.978,0,0,1,19.665,7.874Z" />
+                                </svg>
+
+                                <span class="flex-shrink-0">Commander</span>
+
+                            </a>
+                            <button id="mobile-menu-button" data-collapse-toggle="navbar-sticky" type="button"
+                                class="inline-flex items-center justify-center h-11 w-11 rounded-full border border-orange-200 bg-orange-50 text-orange-900 shadow-sm transition hover:bg-orange-100 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-300 md:hidden"
+                                aria-controls="navbar-sticky" aria-expanded="false"
+                                aria-label="Ouvrir le menu principal">
+                                <span class="sr-only">Ouvrir le menu principal</span>
+                                <svg id="icon-open" class="w-6 h-6" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                    viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                        d="M4 7h16M4 12h16M4 17h16" />
+                                </svg>
+                                <svg id="icon-close" class="hidden w-6 h-6" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                    viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
+                            id="navbar-sticky">
+                            <ul
+                                class="flex flex-col p-4 md:p-0 mt4 font-medium border border-default rounded-base bg-neutral-secondary-soft md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-neutral-primary">
+                                <li>
+                                    <a href="#accueil"
+                                        class="group relative py-2 px-3 text-gray-500 hover:text-orange-700 bg-brand rounded-sm md:bg-transparent md:text-fg-brand md:p-0"
+                                        aria-current="page">
+                                        <span
+                                            class="absolute inset-x-0 bottom-0 h-0.5 w-0 bg-orange-600 transition-all duration-300 group-hover:w-full"></span>
+                                        Accueil
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#produit"
+                                        class="group relative py-2 px-3 text-gray-500 hover:text-orange-700 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Nos
+                                        <span
+                                            class="absolute inset-x-0 bottom-0 h-0.5 w-0 bg-orange-600 transition-all duration-300 group-hover:w-full"></span>
+                                        Produits
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#temoignages"
+                                        class="group relative py-2 px-3 text-gray-500 hover:text-orange-700 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">
+                                        <span
+                                            class="absolute inset-x-0 bottom-0 h-0.5 w-0 bg-orange-600 transition-all duration-300 group-hover:w-full"></span>
+                                        Témoignages</a>
+                                </li>
+                                <li>
+                                    <a href="#contact"
+                                        class="group relative py-2 px-3 text-gray-500 hover:text-orange-700 rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">
+                                        <span
+                                            class="absolute inset-x-0 bottom-0 h-0.5 w-0 bg-orange-600 transition-all duration-300 group-hover:w-full"></span>
+                                        Contact</a>
+                                </li>
+                            </ul>
+                            <div class="mt-4 md:hidden w-full px-4">
+                                <a href="https://wa.me/2290166212156"
+                                    class="inline-flex mx-auto max-w-xs items-center justify-center gap-3 bg-white text-orange-900 box-border border border-gray-400 rounded-full shadow-md focus:ring-brand-medium font-medium leading-5 px-4 py-2 focus:outline-none">
+                                    <svg fill="#7c2d12" width="20" height="20" viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M18.846,2H5.154A4.106,4.106,0,0,0,1.015,5.661,4,4,0,0,0,3,9.451V19a3,3,0,0,0,3,3H18a3,3,0,0,0,3-3V9.451a4,4,0,0,0,1.985-3.79A4.106,4.106,0,0,0,18.846,2ZM5,19V8.816a1,1,0,0,0-.665-.942A1.978,1.978,0,0,1,3.007,5.827,2.1,2.1,0,0,1,5.154,4h9.692a2.1,2.1,0,0,1,2.147,1.827,1.978,1.978,0,0,1-1.328,2.047A1,1,0,0,0,15,8.816V19a1,1,0,0,1-1,1H6A1,1,0,0,1,5,19ZM19.665,7.874A1,1,0,0,0,19,8.816V19a1,1,0,0,1-1,1H16.829c.364-1.032.056-2.011.171-10.549A3.96,3.96,0,0,0,18.444,4h.4a2.1,2.1,0,0,1,2.147,1.827A1.978,1.978,0,0,1,19.665,7.874Z" />
+                                    </svg>
+                                    Commander
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+                <div id="accueil" class="px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56">
+                    <a href="#" class="inline-flex items-start" role="alert">
+                        <span
+                            class="inline-block px-4 py-2 mb-4 bg-orange-700 text-white rounded-full font-bold tracking-wide text-sm sm:text-base">
+                            TRADITION & SAVOIR-FAIRE
+                        </span>
+                    </a>
+                    <h1
+                        class="mb-6 text-2xl sm:text-3xl font-['Poppins'] tracking-tighter text-white md:text-5xl lg:text-6xl">
+                        Le Goût l'Authenticité
+                        <br> <em>chaque matin</em>
+                    </h1>
+                    <p
+                        class="mb-8 text-lg sm:text-xl md:text-xl lg:text-2xl font-bold text-white px-0 sm:px-16 lg:px-48">
+                        Découvrez nos pains au levain naturel, nos viennoiseries croustillantes et
+                        <br> nos pâtisseries artisanales, prétris et cuits avec passion dans notre
+                        <br> fournil.
+                    </p>
+                    <div class="inline-flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
+                        <button type="button"
+                            class="w-full max-w-xs text-white bg-orange-800 box-border hover:bg-black hover:border-black rounded-2xl flex items-center justify-center gap-2 border border-orange-800 shadow-xs font-medium leading-5 text-base px-5 py-3 focus:outline-none sm:w-auto">Voir
+                            nos produits
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24"
+                                style="color: #ffffff;">
+                                <path fill="currentColor"
+                                    d="M4 12h12.25L11 6.75l.66-.75l6.5 6.5l-6.5 6.5l-.66-.75L16.25 13H4z"></path>
+                            </svg>
+                        </button>
+                        <button type="button"
+                            class="w-full max-w-xs text-white opacity-90 bg-neutral box-border hover:bg-orange-800 hover:border-orange-800 rounded-2xl flex items-center justify-center gap-2 border border-white shadow-xs font-medium leading-5 text-base px-5 py-3 focus:outline-none sm:w-auto">Notre
+                            histoire
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                aria-hidden="true" role="img" width="24" height="24" viewBox="0 0 24 24"
+                                style="color: #ffffff;">
+                                <path fill="currentColor"
+                                    d="M4 12h12.25L11 6.75l.66-.75l6.5 6.5l-6.5 6.5l-.66-.75L16.25 13H4z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+    </header>
+    <main class="overflow-x-hidden">
+        <section id="produit"
+            class="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-orange-100 py-20">
+
+            <!-- Blob décoratif -->
+            <div
+                class="absolute -top-24 -left-24 w-72 h-72 md:w-96 md:h-96 bg-orange-800/20 rounded-full blur-3xl animate-blob pointer-events-none">
+            </div>
+
+            <div
+                class="absolute -bottom-24 -right-24 w-72 h-72 md:w-96 md:h-96 bg-orange-800/20 rounded-full blur-3xl animate-blob animation-delay-2000 pointer-events-none">
+            </div>
+
+            <div class="relative px-4 mx-auto max-w-7xl">
+
+                <!-- Titre -->
+                <div class="text-center">
+
+                    <span
+                        class="inline-block px-5 py-2 bg-orange-100 text-orange-700 rounded-full font-semibold tracking-wide">
+                        NOS INCONTOURNABLES
+                    </span>
+
+                    <h2 class="text-4xl md:text-5xl font-['Poppins'] text-gray-900 mt-5 text-orange-900">
+                        Les Spécialités du Fournil
+                    </h2>
+
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto leading-8">
+                        Nous sélectionnons rigoureusement nos farines auprès de meuniers locaux pour garantir une
+                        qualité et une saveur incomparables.
+                    </p>
+
+                </div>
+
+
+                <!-- Produits -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10 mt-16">
+
+                    <!-- Produit 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col"
+                        data-aos="fade-left" data-aos-duration="1000">
+
+                        <div class="overflow-hidden">
+                            <img src="Images/Img6.jpeg" alt="Pain au levain"
+                                class="w-full h-72 object-cover hover:scale-110 transition-transform duration-500"
+                                loading="lazy" decoding="async">
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+
+                            <div class="flex items-center justify-between font-['Poppins'] gap-3">
+
+                                <h3 class="text-xl font-bold text-orange-800">
+                                    Le Croissant Pur Beurre
+                                </h3>
+
+                                <span class="text-orange-800 px-3 py-2 rounded-lg font-bold text-sm whitespace-nowrap">
+                                    1,20€
+                                </span>
+
+                            </div>
+
+                            <p class="mt-4 text-gray-600 leading-7 flex-grow">
+                                Un feuilletage aérien et un goût de beurre intense pour un réveil en douceur.
+                            </p>
+
+                            <a href="#" class="inline-flex items-center justify-center gap-2 w-full mt-5
+                        bg-orange-800 text-white font-semibold py-3 px-5 rounded-xl
+                        hover:bg-black hover:shadow-lg transition-all duration-300">
+
+                                Détails du produit
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7">
+                                    </path>
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Produit 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col"
+                        data-aos="flip-up" data-aos-duration="1000">
+
+                        <div class="overflow-hidden">
+                            <img src="Images/Img4.jpeg" alt="Croissant"
+                                class="w-full h-72 object-cover hover:scale-110 transition-transform duration-500"
+                                loading="lazy" decoding="async">
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+
+                            <div class="flex items-center justify-between font-['Poppins'] gap-3">
+
+                                <h3 class="text-xl font-bold text-orange-800">
+                                    Le Croissant Pur Beurre
+                                </h3>
+
+                                <span class="text-orange-800 px-3 py-2 rounded-lg font-bold text-sm whitespace-nowrap">
+                                    5,50€ / kg
+                                </span>
+
+                            </div>
+
+                            <p class="mt-4 text-gray-600 leading-7 flex-grow">
+                                Une croûte généreuse et une mie alvéolée au goût acidulé caractéristique.
+                            </p>
+
+                            <a href="#" class="inline-flex items-center justify-center gap-2 w-full mt-5
+                        bg-orange-800 text-white font-semibold py-3 px-5 rounded-xl
+                        hover:bg-black hover:shadow-lg transition-all duration-300">
+
+                                Détails du produit
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7">
+                                    </path>
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Produit 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-3 transition-all duration-500 flex flex-col"
+                        data-aos="fade-right" data-aos-duration="1000">
+
+                        <div class="overflow-hidden">
+                            <img src="Images/Img5.jpeg" alt="Pâtisserie artisanale"
+                                class="w-full h-72 object-cover hover:scale-110 transition-transform duration-500"
+                                loading="lazy" decoding="async">
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+
+                            <div class="flex items-center justify-between font-['Poppins'] gap-3">
+
+                                <h3 class="text-xl font-bold text-orange-800">
+                                    La Tradition Française
+                                </h3>
+
+                                <span class="text-orange-800 px-3 py-2 rounded-lg font-bold text-sm whitespace-nowrap">
+                                    1,10€
+                                </span>
+
+                            </div>
+
+                            <p class="mt-4 text-gray-600 leading-7 flex-grow">
+                                Façonnée à la main et cuite sur sole pour une croustillance inégalée.
+                            </p>
+
+                            <a href="#" class="inline-flex items-center justify-center gap-2 w-full mt-5
+                        bg-orange-800 text-white font-semibold py-3 px-5 rounded-xl
+                        hover:bg-black hover:shadow-lg transition-all duration-300">
+
+                                Détails du produit
+
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7">
+                                    </path>
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Bouton principal -->
+                <div class="text-center mt-10">
+
+                    <a href="produits.html" class="group inline-flex items-center justify-center gap-3
+              bg-white text-orange-800 font-bold
+              px-8 py-4 rounded-xl
+              border border-orange-800
+              shadow-lg
+              hover:bg-orange-800 hover:text-white hover:shadow-2xl
+              hover:scale-105
+              transition-all duration-300">
+
+                        <svg class="w-6 h-6 text-orange-800 group-hover:text-white transition-colors duration-300"
+                            viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M4.87617 3.75H19.1238L21 8.86683V10.5C21 11.2516 20.7177 11.9465 20.25 12.4667V21H3.75V12.4667C3.28234 11.9465 3 11.2516 3 10.5V8.86683L4.87617 3.75ZM18.1875 13.3929C18.3807 13.3929 18.5688 13.3731 18.75 13.3355V19.5H15V15H9L9 19.5H5.25V13.3355C5.43122 13.3731 5.61926 13.3929 5.8125 13.3929C6.63629 13.3929 7.36559 13.0334 7.875 12.4667C8.38441 13.0334 9.11371 13.3929 9.9375 13.3929C10.7613 13.3929 11.4906 13.0334 12 12.4667C12.5094 13.0334 13.2387 13.3929 14.0625 13.3929C14.8863 13.3929 15.6156 13.0334 16.125 12.4667C16.6344 13.0334 17.3637 13.3929 18.1875 13.3929ZM10.5 19.5H13.5V16.5H10.5L10.5 19.5ZM19.5 9.75V10.5C19.5 11.2965 18.8856 11.8929 18.1875 11.8929C17.4894 11.8929 16.875 11.2965 16.875 10.5V9.75H19.5ZM19.1762 8.25L18.0762 5.25H5.92383L4.82383 8.25H19.1762ZM4.5 9.75V10.5C4.5 11.2965 5.11439 11.8929 5.8125 11.8929C6.51061 11.8929 7.125 11.2965 7.125 10.5V9.75H4.5ZM8.625 9.75V10.5C8.625 11.2965 9.23939 11.8929 9.9375 11.8929C10.6356 11.8929 11.25 11.2965 11.25 10.5V9.75H8.625ZM12.75 9.75V10.5C12.75 11.2965 13.3644 11.8929 14.0625 11.8929C14.7606 11.8929 15.375 11.2965 15.375 10.5V9.75H12.75Z"
+                                fill="currentColor" />
+
+                        </svg>
+
+                        Découvrir toute la carte
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+        <!-- =========================
+     SECTION : NOTRE SAVOIR-FAIRE
+========================= -->
+        <section id="savoir-faire" class="relative overflow-hidden bg-[#f8f5f0] py-16 lg:py-24">
+
+            <!-- Décoration -->
+            <div class="absolute -top-24 -left-24 w-80 h-80 bg-orange-800/20 rounded-full blur-3xl animate-blob">
+            </div>
+
+            <div
+                class="absolute -bottom-24 -right-24 w-80 h-80 bg-orange-800/20 rounded-full blur-3xl animate-blob animation-delay-2000">
+            </div>
+
+            <div class="relative px-4 mx-auto max-w-7xl">
+
+                <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                    <!-- =========================
+                 IMAGE
+            ========================== -->
+                    <div data-aos="fade-right" data-aos-duration="1000" class="relative">
+
+                        <!-- Cadre décoratif derrière l'image -->
+                        <div class="absolute -top-5 -left-5 w-40 h-40 border border-orange-400 bg-gray-150 rounded-md">
+                        </div>
+                        <div
+                            class="absolute -bottom-5 -right-5 w-60 h-60 border border-orange-400 bg-gray-150 rounded-md">
+                        </div>
+
+                        <!-- Image -->
+                        <div class="relative overflow-hidden shadow-2xl">
+
+                            <img src="Images/Img8.jpeg" alt="Artisan boulanger préparant du pain" class="w-full h-[380px] sm:h-[400px] lg:h-[460px] object-cover
+                               hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
+
+                            <!-- Overlay léger -->
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none">
+                            </div>
+                            <!-- =========================
+                         BADGE SUR LA PHOTO
+                    ========================== -->
+                            <div class="absolute bottom-6 left-6 bg-white px-5 py-4 shadow-xl
+                               flex items-center gap-4">
+
+                                <!-- Icône médaille -->
+                                <div class="text-orange-600 flex-shrink-0">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+
+                                        <circle cx="12" cy="8" r="4"></circle>
+
+                                        <path d="M8.5 11.5 7 21l5-3 5 3-1.5-9.5"></path>
+
+                                    </svg>
+
+                                </div>
+
+                                <div>
+
+                                    <p class="text-md text-orange-800 font-['Poppins'] tracking-wide">
+                                        Maître Artisan
+                                    </p>
+
+                                    <p class="text-sm text-gray-500">
+                                        Depuis 1995
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =========================
+                 TEXTE
+            ========================== -->
+                    <div data-aos="fade-left" data-aos-duration="1000" class="flex flex-col justify-center">
+
+                        <!-- Petit badge -->
+                        <span
+                            class="inline-block px-5 py-2 bg-orange-100 text-orange-700 uppercase rounded-full w-56 font-semibold tracking-wide">
+                            Notre savoir-faire
+                        </span>
+
+
+                        <!-- Titre -->
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl
+                           font-serif text-orange-800 mt-8 mb-6 font-['Poppins'] leading-tight">
+                            Le Secret de Notre Pain
+
+
+                        </h2>
+
+
+                        <!-- Description -->
+                        <p class="mt-6 text-gray-600 leading-7 text-md md:text-md max-w-xl">
+
+                            Chez <em class="text-orange-900">L'Artisan Boulanger</em>,
+                            le temps est notre ingrédient principal.
+                            Nous laissons nos pâtes reposer suffisamment longtemps
+                            afin de développer des arômes riches, une texture moelleuse
+                            et une digestibilité parfaite.
+
+                        </p>
+
+
+                        <!-- =========================
+                     POINTS FORTS
+                ========================== -->
+                        <div class="grid sm:grid-cols-2 gap-6 mt-8">
+
+                            <!-- FARINES LOCALES -->
+                            <div class="flex items-start gap-3">
+
+                                <!-- Icône -->
+                                <div class="w-10 h-10 rounded-full bg-orange-100
+                                   flex items-center justify-center
+                                   flex-shrink-0 text-orange-500">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round">
+
+                                        <path d="M12 20V4"></path>
+
+                                        <path d="M12 8c-3 0-5-2-5-4 3 0 5 1 5 4Z"></path>
+
+                                        <path d="M12 12c3 0 5-2 5-4-3 0-5 1-5 4Z"></path>
+
+                                        <path d="M12 16c-3 0-5-2-5-4 3 0 5 1 5 4Z"></path>
+
+                                        <path d="M12 20c3 0 5-2 5-4-3 0-5 1-5 4Z"></path>
+
+                                    </svg>
+
+                                </div>
+
+
+                                <!-- Texte -->
+                                <div>
+
+                                    <h4 class="font-semibold text-orange-800 text-md">
+                                        Farines Locales
+                                    </h4>
+
+                                    <p class="text-gray-500 text-md md:text-md mt-1 leading-5">
+                                        Des farines soigneusement sélectionnées
+                                        et issues de nos producteurs locaux.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- LEVAIN NATUREL -->
+                            <div class="flex items-start gap-3">
+
+                                <!-- Icône -->
+                                <div class="w-10 h-10 rounded-full bg-orange-100
+                                   flex items-center justify-center
+                                   flex-shrink-0 text-orange-600">
+
+                                    <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z"
+                                            stroke="#FF7F00" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+
+                                </div>
+
+
+                                <!-- Texte -->
+                                <div>
+
+                                    <h4 class="font-semibold text-orange-800 text-md">
+                                        Levain Naturel
+                                    </h4>
+
+                                    <p class="text-gray-500 text-md md:text-md mt-1 leading-5">
+                                        Un levain naturel entretenu
+                                        avec soin depuis plusieurs années.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                     BOUTON
+                ========================== -->
+                        <div class="mt-9">
+
+                            <a href="#contact" class="inline-flex items-center gap-3
+                               bg-orange-800 text-white
+                               px-6 py-3.5
+                               text-sm font-medium
+                               shadow-lg rounded-xl
+                               hover:bg-black
+                               hover:-translate-y-1
+                               transition-all duration-300">
+
+                                En savoir plus sur nos méthodes
+
+                                <!-- Flèche -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <section
+            class="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-orange-100 py-16 sm:py-20"
+            id="produits">
+            <!-- Décorations d'arrière-plan -->
+            <div
+                class="absolute -top-32 -left-32 w-80 h-80 sm:w-96 sm:h-96 bg-orange-800/20 rounded-full blur-3xl animate-blob">
+            </div>
+            <div
+                class="absolute top-1/3 -right-32 w-80 h-80 sm:w-96 sm:h-96 bg-orange-800/20 rounded-full blur-3xl animate-blob animation-delay-2000">
+            </div>
+            <div
+                class="absolute -bottom-32 left-1/3 w-72 h-72 bg-orange-800/20 rounded-full blur-3xl animate-blob animation-delay-4000">
+            </div>
+            <!-- Contenu principal -->
+            <div class="relative px-4 mx-auto max-w-7xl">
+                <!-- En-tête -->
+                <div class="text-center mb-10 sm:mb-14 lg:mb-16" data-aos="fade-up" data-aos-duration="1000">
+                    <span
+                        class="inline-block px-4 sm:px-5 py-2 bg-orange-100 text-orange-600 rounded-full font-semibold tracking-wide text-sm sm:text-base">
+                        IMMERSION
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-['Poppins'] mt-5 leading-tight text-orange-800">
+                        L'Ambiance de la Boutique
+                    </h2>
+                </div>
+                <!-- Grille des produits -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+                    <!-- ================= PRODUIT 1 ================= -->
+                    <div class="group flex flex-col bg-white/95 backdrop-blur-sm rounded-2xl shadow-md overflow-hidden border border-orange-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
+                        data-aos="fade-up" data-aos-delay="100">
+
+                        <a href="index.html#contact" class="overflow-hidden">
+                            <img src="Images/Img9.jpeg" loading="lazy" decoding="async"
+                                class="w-full h-56 sm:h-60 lg:h-64 object-cover group-hover:scale-105 transition duration-700"
+                                alt="Poudre à laver">
+                        </a>
+                    </div>
+                    <!-- ================= PRODUIT 2 ================= -->
+                    <div class="group flex flex-col bg-white/95 backdrop-blur-sm rounded-2xl shadow-md overflow-hidden border border-orange-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
+                        data-aos="fade-up" data-aos-delay="150">
+                        <a href="index.html#contact" class="overflow-hidden">
+                            <img src="Images/Img10.jpeg" loading="lazy" decoding="async"
+                                class="w-full h-56 sm:h-60 lg:h-64 object-cover group-hover:scale-105 transition duration-700"
+                                alt="Tomate en boîte">
+                        </a>
+                    </div>
+                    <!-- ================= PRODUIT 3 ================= -->
+                    <div class="group flex flex-col bg-white/95 backdrop-blur-sm rounded-2xl shadow-md overflow-hidden border border-orange-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
+                        data-aos="fade-up" data-aos-delay="200">
+
+                        <a href="index.html#contact" class="overflow-hidden">
+                            <img src="Images/Img11.jpeg" loading="lazy" decoding="async"
+                                class="w-full h-56 sm:h-60 lg:h-64 object-cover group-hover:scale-105 transition duration-700"
+                                alt="Coquillettes">
+                        </a>
+                    </div>
+                    <!-- ================= PRODUIT 4 ================= -->
+                    <div class="group flex flex-col bg-white/95 backdrop-blur-sm rounded-2xl shadow-md overflow-hidden border border-orange-100 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500"
+                        data-aos="fade-up" data-aos-delay="250">
+                        <a href="index.html#contact" class="overflow-hidden">
+                            <img src="Images/Img12.jpeg" loading="lazy" decoding="async"
+                                class="w-full h-56 sm:h-60 lg:h-64 object-cover group-hover:scale-105 transition duration-700"
+                                alt="Riz">
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center mt-10">
+                    <a href="produits.html" class="inline-flex items-center justify-center gap-3
+                bg-orange-800 text-white px-8 py-4 rounded-xl
+                shadow-lg hover:bg-black hover:shadow-2xl
+                hover:scale-105 transition-all duration-300">
+
+                        <svg width="24px" height="24px" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M4.87617 3.75H19.1238L21 8.86683V10.5C21 11.2516 20.7177 11.9465 20.25 12.4667V21H3.75V12.4667C3.28234 11.9465 3 11.2516 3 10.5V8.86683L4.87617 3.75ZM18.1875 13.3929C18.3807 13.3929 18.5688 13.3731 18.75 13.3355V19.5H15V15H9L9 19.5H5.25V13.3355C5.43122 13.3731 5.61926 13.3929 5.8125 13.3929C6.63629 13.3929 7.36559 13.0334 7.875 12.4667C8.38441 13.0334 9.11371 13.3929 9.9375 13.3929C10.7613 13.3929 11.4906 13.0334 12 12.4667C12.5094 13.0334 13.2387 13.3929 14.0625 13.3929C14.8863 13.3929 15.6156 13.0334 16.125 12.4667C16.6344 13.0334 17.3637 13.3929 18.1875 13.3929ZM10.5 19.5H13.5V16.5H10.5L10.5 19.5ZM19.5 9.75V10.5C19.5 11.2965 18.8856 11.8929 18.1875 11.8929C17.4894 11.8929 16.875 11.2965 16.875 10.5V9.75H19.5ZM19.1762 8.25L18.0762 5.25H5.92383L4.82383 8.25H19.1762ZM4.5 9.75V10.5C4.5 11.2965 5.11439 11.8929 5.8125 11.8929C6.51061 11.8929 7.125 11.2965 7.125 10.5V9.75H4.5ZM8.625 9.75V10.5C8.625 11.2965 9.23939 11.8929 9.9375 11.8929C10.6356 11.8929 11.25 11.2965 11.25 10.5V9.75H8.625ZM12.75 9.75V10.5C12.75 11.2965 13.3644 11.8929 14.0625 11.8929C14.7606 11.8929 15.375 11.2965 15.375 10.5V9.75H12.75Z"
+                                fill="#ffffff" />
+
+                        </svg>
+
+                        Découvrir toute la Boutique
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- =========================
+     SECTION : AVIS CLIENTS
+========================= -->
+        <section id="temoignages" class="relative overflow-hiddenmx-auto w-full bg-[#f8f5f0] py-16 lg:py-24">
+
+            <!-- Décorations discrètes -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-orange-800/20 rounded-full blur-3xl">
+            </div>
+
+            <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-800/20 rounded-full blur-3xl">
+            </div>
+
+
+            <div class="relative px-4 mx-auto max-w-7xl">
+
+                <!-- =========================
+             EN-TÊTE
+        ========================== -->
+                <div class="text-center mb-14" data-aos="fade-up" data-aos-duration="900">
+
+                    <!-- Petit titre -->
+                    <span
+                        class="inline-block px-5 py-2 bg-orange-100 text-orange-700 uppercase  rounded-full font-semibold tracking-wide">
+                        Avis clients
+                    </span>
+
+                    <!-- Grand titre -->
+                    <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl
+                       font-['Poppins'] text-orange-800 leading-tight">
+
+                        Ils nous font confiance
+
+                    </h2>
+
+                </div>
+
+
+                <!-- =========================
+             TÉMOIGNAGES
+        ========================== -->
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+
+
+                    <!-- =========================
+                 TÉMOIGNAGE 1
+            ========================== -->
+                    <div data-aos="fade-right" data-aos-duration="1000" class="text-center px-4 sm:px-8">
+
+                        <!-- Étoiles -->
+                        <div class="flex justify-center gap-1 mb-5">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                        </div>
+
+
+                        <!-- Citation -->
+                        <blockquote class="text-orange-800 text-sm sm:text-base
+                           leading-7 italic max-w-xl mx-auto">
+                            « Le meilleur pain au levain du quartier !
+                            La croûte est parfaitement croustillante et la mie
+                            est bien parfumée. On sent vraiment la passion des
+                            artisans derrière chaque fournée. »
+
+                        </blockquote>
+
+
+                        <!-- Client -->
+                        <div class="mt-7 flex flex-col items-center">
+
+                            <!-- Photo client -->
+                            <div class="w-14 h-14 rounded-full overflow-hidden
+                               border-2 border-white shadow-md">
+
+                                <img src="Images/Img14.jpeg" alt="Sophie Martin" class="w-full h-full object-cover"
+                                    loading="lazy">
+
+                            </div>
+
+
+                            <!-- Nom -->
+                            <h4 class="mt-3 font-semibold text-orange-800 text-sm">
+                                Sophie Martin
+                            </h4>
+
+                            <!-- Fonction -->
+                            <p class="mt-1 text-[14px] text-gray-400
+                               uppercase tracking-wider">
+                                Habitante du quartier
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                 TÉMOIGNAGE 2
+            ========================== -->
+                    <div data-aos="fade-left" data-aos-duration="1000" class="text-center px-4 sm:px-8">
+
+                        <!-- Étoiles -->
+                        <div class="flex justify-center gap-1 mb-5">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="currentColor" class="text-orange-800">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87
+                                 1.18 6.88L12 17.77l-6.18 3.25L7 14.14
+                                 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+
+                        </div>
+
+
+                        <!-- Citation -->
+                        <blockquote class="text-orange-800 text-sm sm:text-base
+                           leading-7 italic max-w-xl mx-auto">
+
+                            « Un accueil toujours chaleureux et des viennoiseries
+                            à tomber par terre. Mon rituel du samedi matin ne serait
+                            pas le même sans leurs croissants pur beurre. »
+
+                        </blockquote>
+
+
+                        <!-- Client -->
+                        <div class="mt-7 flex flex-col items-center">
+
+                            <!-- Photo client -->
+                            <div class="w-14 h-14 rounded-full overflow-hidden
+                               border-2 border-white shadow-md">
+
+                                <img src="Images/Img13.jpeg" alt="Thomas Leroy" class="w-full h-full object-cover"
+                                    loading="lazy">
+
+                            </div>
+
+
+                            <!-- Nom -->
+                            <h4 class="mt-3 font-semibold text-orange-800 text-sm">
+                                Thomas Leroy
+                            </h4>
+
+                            <!-- Fonction -->
+                            <p class="mt-1 text-[14px] text-gray-400
+                               uppercase tracking-wider">
+                                Client régulier
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==========================================
+     SECTION : NOUS TROUVER
+========================================== -->
+        <section id="contact" class="relative overflow-hidden bg-[#f8f5f0] py-16 lg:py-24">
+            <!-- Décorations -->
+            <div class="absolute -top-32 -left-32 w-80 h-80 bg-orange-800/20
+               rounded-full blur-3xl">
+            </div>
+            <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-orange-800/20
+               rounded-full blur-3xl">
+            </div>
+            <div class="relative px-4 mx-auto max-w-7xl w-full">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <!-- ==========================================
+                 COLONNE GAUCHE : INFORMATIONS
+            =========================================== -->
+                    <div data-aos="fade-right" data-aos-duration="1000">
+                        <!-- Petit titre -->
+                        <span
+                            class="inline-block px-4 sm:px-5 py-2 bg-orange-100 text-orange-600 rounded-full uppercase font-semibold tracking-wide text-sm sm:text-base">
+                            Nous trouver
+                        </span>
+                        <!-- Grand titre -->
+                        <h2 class="mt-4 text-3xl sm:text-4xl lg:text-4xl
+                           font-['Poppins'] text-orange-800
+                           leading-tight">
+                            Passez nous voir au fournil
+                        </h2>
+                        <!-- Description -->
+                        <p class="mt-5 max-w-xl text-gray-600
+                           text-sm sm:text-base leading-7">
+
+                            Située au cœur de la ville, notre boulangerie vous
+                            accueille tous les jours pour vous offrir du pain frais,
+                            des viennoiseries gourmandes et des produits préparés
+                            avec passion.
+                        </p>
+                        <!-- ==========================================
+                     INFORMATIONS
+                =========================================== -->
+                        <div class="mt-8 space-y-6">
+                            <!-- ADRESSE -->
+                            <div class="flex items-start gap-4">
+                                <!-- Icône -->
+                                <div class="w-10 h-10 rounded-xl bg-orange-100
+                                   flex items-center justify-center
+                                   flex-shrink-0 text-orange-800">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z">
+                                        </path>
+                                        <circle cx="12" cy="10" r="2.5"></circle>
+                                    </svg>
+                                </div>
+                                <!-- Texte -->
+                                <div>
+                                    <h4 class="font-semibold text-orange-800 text-md">
+                                        Adresse
+                                    </h4>
+                                    <p class="text-gray-500 text-sm mt-1">
+                                        Albarika, Parakou – Bénin
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- TÉLÉPHONE -->
+                            <div class="flex items-start gap-4">
+                                <!-- Icône -->
+                                <div class="w-10 h-10 rounded-xl bg-orange-100
+                                   flex items-center justify-center
+                                   flex-shrink-0 text-orange-800">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round">
+
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18
+                                       2 19.79 19.79 0 0 1-8.63-3.07
+                                       19.5 19.5 0 0 1-6-6
+                                       19.79 19.79 0 0 1-3.07-8.67
+                                       A2 2 0 0 1 4.11 2h3
+                                       a2 2 0 0 1 2 1.72
+                                       12.84 12.84 0 0 0 .7 2.81
+                                       2 2 0 0 1-.45 2.11L8.09
+                                       9.91a16 16 0 0 0 6 6l1.27-1.27
+                                       a2 2 0 0 1 2.11-.45
+                                       12.84 12.84 0 0 0 2.81.7
+                                       A2 2 0 0 1 22 16.92Z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <!-- Texte -->
+                                <div>
+                                    <h4 class="font-semibold text-orange-800 text-md">
+                                        Téléphone
+                                    </h4>
+                                    <a href="tel:+22900000000" class="text-gray-500 text-sm mt-1
+                                       inline-block hover:text-orange-800
+                                       transition">
+                                        +229 01 66 21 21 56
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- HORAIRES -->
+                            <div class="flex items-start gap-4">
+                                <!-- Icône -->
+                                <div class="w-10 h-10 rounded-xl bg-orange-100
+                                   flex items-center justify-center
+                                   flex-shrink-0 text-orange-800">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <polyline points="12 7 12 12 15 14"></polyline>
+                                    </svg>
+
+                                </div>
+                                <!-- Texte -->
+                                <div>
+                                    <h4 class="font-semibold text-orange-800 text-md">
+                                        Horaires
+                                    </h4>
+                                    <p class="text-gray-500 text-sm mt-1 leading-6">
+                                        <strong class="text-gray-400">Lundi – Vendredi :</strong>
+                                        07h00 – 19h30
+                                        <br>
+                                        <strong class="text-gray-400">Samedi :</strong>
+                                        08h00 – 18h00
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ==========================================
+                     BOUTONS
+                =========================================== -->
+                        <div class="flex flex-wrap gap-3 mt-8">
+                            <!-- Itinéraire -->
+                            <a href="https://www.google.com/maps/search/?api=1&query=Albarika+Parakou+Bénin"
+                                target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2
+                               border border-gray-300 hover:border-orange-800 
+                               bg-white text-orange-800
+                               px-4 py-2.5
+                               text-md font-medium
+                               rounded-lg
+                               hover:bg-orange-800
+                               hover:text-white
+                               hover:border-orange-800
+                               transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+
+                                    <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z">
+                                    </path>
+                                    <circle cx="12" cy="10" r="3">
+                                    </circle>
+                                </svg>
+                                Itinéraire
+                            </a>
+                            <!-- Instagram -->
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2
+                               border border-gray-300 hover:border-orange-800
+                               bg-white text-orange-800
+                               px-4 py-2.5
+                               text-md font-medium
+                               rounded-lg
+                               hover:bg-orange-800
+                               hover:text-white
+                               hover:border-orange-800
+                               transition-all duration-300">
+
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round">
+
+                                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5">
+                                    </rect>
+
+                                    <circle cx="12" cy="12" r="4">
+                                    </circle>
+
+                                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none">
+                                    </circle>
+
+                                </svg>
+
+                                Instagram
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                    <!-- ==========================================
+                 COLONNE DROITE : CARTE
+            =========================================== -->
+                    <div data-aos="fade-left" data-aos-duration="1000" class="relative">
+
+
+                        <!-- Carte -->
+                        <div class="relative bg-orange-50 border border-gray-200
+                           shadow-xl p-5 sm:p-7">
+
+
+                            <!-- Icône localisation -->
+                            <div class="flex flex-col items-center text-center mb-5">
+
+                                <div class="w-12 h-12 rounded-full bg-orange-100
+                                   flex items-center justify-center
+                                   text-orange-800">
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round">
+
+                                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z">
+                                        </path>
+
+                                        <circle cx="12" cy="10" r="2.5">
+                                        </circle>
+
+                                    </svg>
+
+                                </div>
+
+
+                                <h3 class="mt-3 font-serif text-orange-800 text-base">
+                                    Carte Interactive
+                                </h3>
+
+                                <p class="mt-1 text-xs text-gray-500">
+                                    Visualisez notre emplacement et préparez votre visite.
+                                </p>
+
+                            </div>
+                            <!-- ==========================================
+                         GOOGLE MAPS
+                    =========================================== -->
+                            <div class="w-full h-[280px] sm:h-[350px]
+                               overflow-hidden border border-gray-100
+                               bg-gray-100">
+
+                                <iframe src="https://www.google.com/maps?q=Albarika,Parakou,Bénin&output=embed"
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+
+                            </div>
+                            <!-- Bouton Google Maps -->
+                            <div class="flex justify-center mt-5">
+
+                                <a href="https://www.google.com/maps/search/?api=1&query=Albarika+Parakou+Bénin"
+                                    target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2
+                                   bg-orange-800 text-white
+                                   px-5 py-2.5
+                                   text-xs font-medium
+                                   rounded-md
+                                   shadow-md
+                                   hover:bg-black
+                                   hover:-translate-y-0.5
+                                   transition-all duration-300">
+
+                                    Ouvrir Google Maps
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+
+                                        <line x1="5" y1="12" x2="19" y2="12">
+                                        </line>
+
+                                        <polyline points="12 5 19 12 12 19">
+                                        </polyline>
+
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==========================================
+     CTA — COMMANDEZ VOTRE PAIN
+========================================== -->
+        <section id="commande" class="relative overflow-hidden bg-[#9a4b0f] py-16 sm:py-20 lg:py-24">
+
+            <!-- ==========================================
+         DÉCORATIONS
+    =========================================== -->
+
+            <!-- Décoration gauche -->
+            <!-- <div
+        class="absolute -left-8 sm:left-6 bottom-0
+               opacity-20 pointer-events-none">
+
+        <svg
+            width="150"
+            height="150"
+            viewBox="0 0 150 150"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <path
+                d="M23 111C40 91 45 70 37 49C33 38 25 29 14 22"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+            <path
+                d="M37 67C25 66 14 59 9 49"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+            <path
+                d="M40 53C51 47 59 38 61 27"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+            <path
+                d="M27 87C17 87 8 83 2 76"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+        </svg>
+
+    </div> -->
+
+
+            <!-- Décoration droite -->
+            <!-- <div
+        class="absolute -right-8 sm:right-8 top-0
+               opacity-20 pointer-events-none">
+
+        <svg
+            width="170"
+            height="170"
+            viewBox="0 0 170 170"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <path
+                d="M126 10C113 25 104 42 102 61C100 81 107 101 124 114"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+            <path
+                d="M146 27C132 41 123 57 121 76C119 96 126 116 142 129"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+            <path
+                d="M91 25C106 35 117 47 123 62"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+            <path
+                d="M77 46C91 56 102 68 108 83"
+                stroke="white"
+                stroke-width="7"
+                stroke-linecap="round"/>
+
+        </svg>
+
+    </div> -->
+
+
+
+            <!-- ==========================================
+         CONTENU
+    =========================================== -->
+            <div class="relative max-w-4xl mx-auto
+               px-5 sm:px-8
+               text-center">
+
+
+
+                <!-- Grand titre -->
+                <h2 data-aos="fade-up" data-aos-duration="900" class="text-3xl sm:text-4xl lg:text-5xl
+                   font-['Poppins']
+                   font-semibold
+                   text-white
+                   leading-tight">
+
+                    Une envie de pain frais ?
+
+                </h2>
+
+
+                <!-- Description -->
+                <p data-aos="fade-up" data-aos-duration="1000" class="mt-5 max-w-2xl mx-auto
+                   text-sm sm:text-base
+                   leading-7
+                   text-orange-100">
+
+                    Commandez vos produits en ligne et retirez-les en boutique sans attendre.
+                    <br>Fraîcheur garantie!
+
+                </p>
+
+
+
+                <!-- ==========================================
+             BOUTONS
+        =========================================== -->
+                <div data-aos="fade-up" data-aos-duration="1100" class="mt-8 flex flex-col sm:flex-row
+                   items-center justify-center
+                   gap-4">
+
+
+                    <!-- Commander -->
+                    <a href="#specialites" class="group inline-flex items-center
+                       justify-center gap-2
+                       min-w-[170px]
+                       px-6 py-3
+                       bg-white
+                       text-orange-900
+                       text-sm
+                       font-semibold
+                       rounded-md
+                       shadow-lg
+                       hover:bg-orange-50
+                       hover:scale-105
+                       transition-all duration-300">
+
+                        Commander en ligne
+
+                        <svg class="w-4 h-4
+                           group-hover:translate-x-1
+                           transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 12H5m14 0-4 4m4-4-4-4" />
+
+                        </svg>
+
+                    </a>
+
+
+
+                    <!-- Contacter -->
+                    <a href="#contact" class="inline-flex items-center
+                       justify-center gap-2
+                       min-w-[150px]
+                       px-6 py-3
+                       bg-transparent
+                       border border-white/70
+                       text-white
+                       text-sm
+                       font-semibold
+                       rounded-md
+                       hover:bg-white
+                       hover:text-orange-900
+                       hover:scale-105
+                       transition-all duration-300">
+
+                        Nous contacter
+                        <svg class="w-4 h-4
+                           group-hover:translate-x-1
+                           transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 12H5m14 0-4 4m4-4-4-4" />
+
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==========================================
+     FOOTER — L'ARTISAN BOULANGER
+========================================== -->
+        <footer class="relative bg-[#faf8f4] text-gray-700">
+
+            <!-- Petite ligne décorative -->
+            <div class="h-[2px] bg-orange-800/80"></div>
+
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+
+                <!-- ==========================================
+             CONTENU PRINCIPAL
+        =========================================== -->
+                <div class="grid grid-cols-1 md:grid-cols-3
+                   gap-10 md:gap-12
+                   py-12 lg:py-14">
+
+
+                    <!-- ==========================================
+                 COLONNE 1 — BOULANGERIE
+            =========================================== -->
+                    <div data-aos="fade-right" data-aos-duration="900" class="text-center md:text-left">
+
+                        <!-- Logo / Nom -->
+                        <a href="#accueil" class="inline-flex items-center gap-2">
+
+                            <!-- Icône pain -->
+                            <div class="w-8 h-8 rounded-full
+                               bg-orange-100
+                               flex items-center justify-center">
+
+                                <svg class="w-10 h-10 text-orange-800" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+
+                                    <path d="M4 10.5C4 6.91 7.58 4 12 4s8 2.91 8 6.5" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" />
+
+                                    <path d="M4 10.5V17c0 1.66 3.58 3 8 3s8-1.34 8-3v-6.5" stroke="currentColor"
+                                        stroke-width="1.8" />
+
+                                    <path d="M8 9v2M12 8v3M16 9v2" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+
+                                </svg>
+
+                            </div>
+
+                            <span class="text-lg font-bold
+                               text-orange-800">
+                                L'Artisan Boulanger
+                            </span>
+
+                        </a>
+
+
+                        <!-- Description -->
+                        <p class="mt-5 text-md text-gray-500
+                           leading-6 max-w-sm mx-auto md:mx-0">
+
+                            Artisan boulanger passionné depuis 1995,
+                            nous pétrissons chaque jour avec amour
+                            pour vous offrir le meilleur du savoir-faire
+                            traditionnel Français.
+
+                        </p>
+                        <!-- Adresse -->
+                        <div class="mt-5 flex items-start
+                           justify-center md:justify-start
+                           gap-3">
+
+                            <svg class="w-6 h-6 mt-1 flex-shrink-0 text-orange-800" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 21a2 2 0 01-2.828 0l-4.243-4.343a8 8 0 1111.314 0z" />
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+
+                            </svg>
+
+                            <p class="text-md text-gray-500 text-left">
+
+                                12 Rue de la Boulangerie,<br>
+                                Parakou, Bénin
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- Téléphone -->
+                        <div class="mt-3 flex items-center
+                           justify-center md:justify-start
+                           gap-3">
+
+                            <svg class="w-6 h-6 text-orange-800 flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h2.28a2 2 0 011.94 1.515l.58 2.32a2 2 0 01-.45 1.85L8.09 9.91a16 16 0 006 6l1.225-1.225a2 2 0 011.85-.45l2.32.58A2 2 0 0121 16.75V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+
+                            </svg>
+
+                            <a href="tel:+2290166212156" class="text-md text-gray-500
+                               hover:text-orange-800
+                               transition-colors">
+
+                                +229 01 66 21 21 56
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ==========================================
+                 COLONNE 2 — HORAIRES
+            =========================================== -->
+                    <!-- Horaires d'ouverture -->
+                    <div class="flex flex-col items-start">
+
+                        <h3 class="text-md font-bold
+               text-orange-800
+               tracking-wide">
+
+                            Horaires d'ouverture
+
+                        </h3>
+
+
+                        <div class="mt-6 space-y-3
+                text-md text-gray-500">
+
+                            <!-- Lundi - Vendredi -->
+                            <div class="flex items-center gap-4">
+
+                                <span class="w-36 text-left">
+                                    Lundi - Vendredi
+                                </span>
+
+                                <span class="font-medium text-orange-800">
+                                    07:00 – 19:30
+                                </span>
+
+                            </div>
+
+
+                            <!-- Samedi -->
+                            <div class="flex items-center gap-4">
+
+                                <span class="w-36 text-left">
+                                    Samedi
+                                </span>
+
+                                <span class="font-medium text-orange-800">
+                                    08:00 – 19:00
+                                </span>
+
+                            </div>
+
+
+                            <!-- Dimanche -->
+                            <div class="flex items-center gap-4">
+
+                                <span class="w-36 text-left">
+                                    Dimanche
+                                </span>
+
+                                <span class="font-medium text-orange-800">
+                                    Fermé
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Service frais quotidien -->
+                        <div class="mt-6 flex items-center
+                gap-2 text-md uppercase
+                font-bold text-orange-800">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15 14"></polyline>
+                            </svg>
+
+                            <span>
+                                Service frais quotidien
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==========================================
+                 COLONNE 3 — SUIVEZ-NOUS
+            =========================================== -->
+                    <div data-aos="fade-left" data-aos-duration="1100" class="text-center md:text-left">
+
+                        <h3 class="text-md font-bold
+                           text-orange-800
+                           tracking-wide">
+
+                            Suivez-nous
+
+                        </h3>
+
+
+                        <p class="mt-5 text-md
+                           text-gray-500 leading-6
+                           max-w-xs mx-auto md:mx-0">
+
+                            Restez informés de nos créatiopns du jour et des
+                            <br>événement de la boutique.
+
+                        </p>
+
+
+                        <!-- Réseaux sociaux -->
+                        <div class="mt-5 flex items-center
+                           justify-center md:justify-start
+                           gap-3">
+
+
+                            <!-- Instagram -->
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full
+                               border border-gray-200
+                               bg-white
+                               flex items-center justify-center
+                               text-gray-500
+                               hover:text-orange-800
+                               hover:border-orange-200
+                               hover:bg-orange-50
+                               transition-all duration-300
+                               hover:-translate-y-1">
+
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    viewBox="0 0 24 24">
+
+                                    <rect width="18" height="18" x="3" y="3" rx="5" />
+
+                                    <circle cx="12" cy="12" r="4" />
+
+                                    <circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none" />
+
+                                </svg>
+
+                            </a>
+
+
+                            <!-- Facebook -->
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full
+                               border border-gray-200
+                               bg-white
+                               flex items-center justify-center
+                               text-gray-500
+                               hover:text-orange-800
+                               hover:border-orange-200
+                               hover:bg-orange-50
+                               transition-all duration-300
+                               hover:-translate-y-1">
+
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+
+                                    <path
+                                        d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1c-2.4 0-4 1.5-4 4.1V11H8v3h2.4v8h3.1z" />
+
+                                </svg>
+
+                            </a>
+
+
+                            <!-- WhatsApp -->
+                            <!-- <a href="https://wa.me/229XXXXXXXX" target="_blank" rel="noopener noreferrer"
+                                aria-label="WhatsApp" class="w-10 h-10 rounded-full
+                               border border-gray-200
+                               bg-white
+                               flex items-center justify-center
+                               text-gray-500
+                               hover:text-orange-800
+                               hover:border-orange-200
+                               hover:bg-orange-50
+                               transition-all duration-300
+                               hover:-translate-y-1">
+
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 32 32">
+
+                                    <path
+                                        d="M23.328 19.177c-.401-.203-2.354-1.156-2.719-1.292c-.365-.13-.63-.198-.896.203c-.26.391-1.026 1.286-1.26 1.547s-.464.281-.859.104c-.401-.203-1.682-.62-3.203-1.984c-1.188-1.057-1.979-2.359-2.214-2.76c-.234-.396-.026-.62.172-.818c.182-.182.401-.458.604-.698c.193-.24.255-.401.396-.661c.13-.281.063-.5-.036-.698s-.896-2.161-1.229-2.943c-.318-.776-.651-.677-.896-.677c-.229-.021-.495-.021-.76-.021s-.698.099-1.063.479c-.365.401-1.396 1.359-1.396 3.297c0 1.943 1.427 3.823 1.625 4.104c.203.26 2.807 4.26 6.802 5.979c.953.401 1.693.641 2.271.839c.953.302 1.823.26 2.51.161c.76-.125 2.354-.964 2.688-1.901c.339-.943.339-1.724.24-1.901c-.099-.182-.359-.281-.76-.458z" />
+
+                                </svg>
+
+                            </a> -->
+
+
+                            <!-- Email -->
+                            <a href="mailto:votreboulangerie@gmail.com" aria-label="Email" class="w-10 h-10 rounded-full
+                               border border-gray-200
+                               bg-white
+                               flex items-center justify-center
+                               text-gray-500
+                               hover:text-orange-800
+                               hover:border-orange-200
+                               hover:bg-orange-50
+                               transition-all duration-300
+                               hover:-translate-y-1">
+
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    viewBox="0 0 24 24">
+
+                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m3 7 9 6 9-6" />
+
+                                </svg>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==========================================
+             BAS DU FOOTER
+        =========================================== -->
+                <div class="border-t border-gray-400
+                   py-5">
+
+                    <div class="flex flex-col sm:flex-row
+                       items-center justify-between
+                       gap-3 text-center">
+
+
+                        <!-- Copyright -->
+                        <p class="text-[14px] text-gray-400">
+
+                            © 2026
+                            <span class="text-gray-600 font-medium">
+                                L'Artisan Boulanger
+                            </span>.
+                            Tous droits réservés.
+
+                        </p>
+
+
+                        <!-- Mentions -->
+                        <div class="flex items-center gap-5
+                           text-[14px] text-gray-400">
+
+                            <a href="#" class="hover:text-orange-800 transition">
+
+                                Mentions légales
+
+                            </a>
+
+                            <a href="#" class="hover:text-orange-800 transition">
+
+                                Politique de confidentialité
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </footer>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var backToTop = document.getElementById('back-to-top');
+            var menuButton = document.getElementById('mobile-menu-button');
+            var menuOpenIcon = document.getElementById('icon-open');
+            var menuCloseIcon = document.getElementById('icon-close');
+
+            if (backToTop) {
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 400) {
+                        backToTop.classList.remove('hidden');
+                    } else {
+                        backToTop.classList.add('hidden');
+                    }
+                });
+            }
+
+            if (menuButton && menuOpenIcon && menuCloseIcon) {
+                menuButton.addEventListener('click', function () {
+                    var expanded = menuButton.getAttribute('aria-expanded') === 'true';
+                    menuButton.setAttribute('aria-expanded', String(!expanded));
+                    menuOpenIcon.classList.toggle('hidden');
+                    menuCloseIcon.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <a href="#accueil" id="back-to-top"
+        class="hidden fixed right-5 bottom-5 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-orange-900 text-white shadow-xl shadow-orange-900/20 transition hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-300"
+        aria-label="Retour en haut">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </a>
+</body>
+
+</html>
